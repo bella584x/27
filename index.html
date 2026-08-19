@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bella课堂自然拼读</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 20px;
+  background: #f5f5f2;
+  color: #333;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}
+
+.container {
+  max-width: 1300px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+}
+
+h1 {
+  text-align: center;
+  margin: 0;
+  font-size: 30px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #888;
+  margin-top: 10px;
+  margin-bottom: 35px;
+  line-height: 1.7;
+}
+
+h2 {
+  margin-top: 35px;
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+}
+
+th {
+  background: #eeeeea;
+  font-weight: 600;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e8e8e8;
+  text-align: left;
+  vertical-align: middle;
+}
+
+tr:hover {
+  background: #fafafa;
+}
+
+.word {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ipa {
+  font-family: "Times New Roman", serif;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.phonics {
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+
+/* =========================
+   可点击发音单词
+========================= */
+
+.speak-word {
+  display: inline-block;
+  cursor: pointer;
+  transition: 0.2s;
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+
+.speak-word:hover {
+  background: #eeeeea;
+}
+
+.speak-word:active {
+  transform: scale(0.96);
+}
+
+
+/* =========================
+   发音提示
+========================= */
+
+#voiceStatus {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+
+  background: #333;
+  color: white;
+
+  padding: 10px 18px;
+
+  border-radius: 20px;
+
+  font-size: 14px;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition: 0.25s;
+
+  z-index: 9999;
+}
+
+#voiceStatus.show {
+  opacity: 1;
+}
+
+
+/* =========================
+   课堂重点
+========================= */
+
+.note {
+  background: #f7f7f4;
+  border-radius: 14px;
+  padding: 20px;
+  line-height: 1.9;
+  margin-top: 25px;
+}
+
+.note-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+
+/* =========================
+   手机适配
+========================= */
+
+@media (max-width: 900px) {
+
+  .container {
+    padding: 20px;
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 1100px;
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<h1>
+  Bella课堂自然拼读
+</h1>
+
+
+<div class="subtitle">
+
+  Phonics Review · Core Vocabulary
+
+  <br>
+
+  点击带有下划线提示的英文单词即可听发音
+
+</div>
+
+
+<!-- ==================================================
+     一、旧组合
+================================================== -->
+
+<h2>
+  一、旧组合复习
+</h2>
+
+
+<table>
+
+<thead>
+
+<tr>
+<th>组合</th>
+<th>常见发音</th>
+<th>例子</th>
+<th>音标</th>
+<th>教学重点</th>
+</tr>
+
+</thead>
+
+
+<tbody>
+
+
+<tr>
+
+<td class="word">
+  ar
+</td>
+
+<td>
+  /ɑː/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('car')"
+>
+  car 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('star')"
+>
+  star 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('park')"
+>
+  park 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /kɑː/ /stɑː/ /pɑːk/
+</td>
+
+<td>
+  ar 整体认读，
+  不拆开字母读
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+  sh
+</td>
+
+<td>
+  /ʃ/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('ship')"
+>
+  ship 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('shop')"
+>
+  shop 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('fish')"
+>
+  fish 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /ʃɪp/ /ʃɒp/ /fɪʃ/
+</td>
+
+<td>
+  sh 是一个整体组合
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+  ee
+</td>
+
+<td>
+  /iː/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('see')"
+>
+  see 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('tree')"
+>
+  tree 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('green')"
+>
+  green 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /siː/ /triː/ /ɡriːn/
+</td>
+
+<td>
+  ee 整体读 /iː/
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+  ea
+</td>
+
+<td>
+  /iː/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('eat')"
+>
+  eat 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('sea')"
+>
+  sea 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('read')"
+>
+  read 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /iːt/ /siː/ /riːd/
+</td>
+
+<td>
+  常见读 /iː/
+</td>
+
+</tr>
+
+
+</tbody>
+
+</table>
+
+
+
+<!-- ==================================================
+     二、新组合
+================================================== -->
+
+<h2>
+  二、新组合重点巩固
+</h2>
+
+
+<table>
+
+<thead>
+
+<tr>
+<th>组合</th>
+<th>常见发音</th>
+<th>例子</th>
+<th>音标</th>
+<th>教学重点</th>
+</tr>
+
+</thead>
+
+
+<tbody>
+
+
+<tr>
+
+<td class="word">
+  ir
+</td>
+
+<td>
+  /ɜː/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('bird')"
+>
+  bird 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('girl')"
+>
+  girl 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('shirt')"
+>
+  shirt 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /bɜːd/ /ɡɜːl/ /ʃɜːt/
+</td>
+
+<td>
+  ir 常见读 /ɜː/
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+  er
+</td>
+
+<td>
+  /ɜː/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('her')"
+>
+  her 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('term')"
+>
+  term 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('person')"
+>
+  person 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /hɜː/ /tɜːm/ /ˈpɜːsən/
+</td>
+
+<td>
+  er 常见读 /ɜː/
+  <br>
+  但不是所有 er 都一样
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+  ur
+</td>
+
+<td>
+  /ɜː/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('turn')"
+>
+  turn 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('hurt')"
+>
+  hurt 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('nurse')"
+>
+  nurse 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /tɜːn/ /hɜːt/ /nɜːs/
+</td>
+
+<td>
+  ur 常见读 /ɜː/
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+  ng
+</td>
+
+<td>
+  /ŋ/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('sing')"
+>
+  sing 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('king')"
+>
+  king 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('ring')"
+>
+  ring 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /sɪŋ/ /kɪŋ/ /rɪŋ/
+</td>
+
+<td>
+  ng 整体读 /ŋ/
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+  nk
+</td>
+
+<td>
+  /ŋk/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('sink')"
+>
+  sink 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('pink')"
+>
+  pink 🔊
+</span>
+
+ /
+
+<span
+  class="speak-word"
+  onclick="speakWord('bank')"
+>
+  bank 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /sɪŋk/ /pɪŋk/ /bæŋk/
+</td>
+
+<td>
+  比 ng 多一个 /k/
+</td>
+
+</tr>
+
+
+</tbody>
+
+</table>
+
+
+
+<!-- ==================================================
+     三、Silent e
+================================================== -->
+
+<h2>
+  三、Silent e（哑巴 e）
+</h2>
+
+
+<table>
+
+<thead>
+
+<tr>
+<th>结构</th>
+<th>发音</th>
+<th>例子</th>
+<th>音标</th>
+<th>规律</th>
+</tr>
+
+</thead>
+
+
+<tbody>
+
+
+<tr>
+
+<td class="word">
+  a_e
+</td>
+
+<td>
+  /eɪ/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('cap')"
+>
+  cap 🔊
+</span>
+
+ →
+
+<span
+  class="speak-word"
+  onclick="speakWord('cape')"
+>
+  cape 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /kæp/ → /keɪp/
+</td>
+
+<td>
+  e 不发音，
+  a 读 /eɪ/
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+  i_e
+</td>
+
+<td>
+  /aɪ/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('kit')"
+>
+  kit 🔊
+</span>
+
+ →
+
+<span
+  class="speak-word"
+  onclick="speakWord('kite')"
+>
+  kite 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /kɪt/ → /kaɪt/
+</td>
+
+<td>
+  e 不发音，
+  i 读 /aɪ/
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+  o_e
+</td>
+
+<td>
+  /əʊ/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('hop')"
+>
+  hop 🔊
+</span>
+
+ →
+
+<span
+  class="speak-word"
+  onclick="speakWord('hope')"
+>
+  hope 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /hɒp/ → /həʊp/
+</td>
+
+<td>
+  e 不发音，
+  o 读 /əʊ/
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+  u_e
+</td>
+
+<td>
+  /juː/ 或 /uː/
+</td>
+
+<td>
+
+<span
+  class="speak-word"
+  onclick="speakWord('cub')"
+>
+  cub 🔊
+</span>
+
+ →
+
+<span
+  class="speak-word"
+  onclick="speakWord('cube')"
+>
+  cube 🔊
+</span>
+
+</td>
+
+<td class="ipa">
+  /kʌb/ → /kjuːb/
+</td>
+
+<td>
+  e 不发音，
+  u 发长音
+</td>
+
+</tr>
+
+
+</tbody>
+
+</table>
+
+
+
+<!-- ==================================================
+     四、核心词汇
+================================================== -->
+
+<h2>
+  四、核心词汇拆分
+</h2>
+
+
+<table>
+
+<thead>
+
+<tr>
+<th>单词</th>
+<th>音节拆分</th>
+<th>拼读重点</th>
+<th>音标</th>
+<th>中文</th>
+<th>为什么这么读</th>
+</tr>
+
+</thead>
+
+
+<tbody>
+
+
+<tr>
+
+<td class="word">
+
+<span
+  class="speak-word"
+  onclick="speakWord('bicycle')"
+>
+  bicycle 🔊
+</span>
+
+</td>
+
+<td>
+  bi · cy · cle
+</td>
+
+<td class="phonics">
+  i → /aɪ/
+</td>
+
+<td class="ipa">
+  /ˈbaɪsɪkəl/
+</td>
+
+<td>
+  自行车
+</td>
+
+<td>
+  单词较复杂，
+  以整体认读为主
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+
+<span
+  class="speak-word"
+  onclick="speakWord('ladder')"
+>
+  ladder 🔊
+</span>
+
+</td>
+
+<td>
+  lad · der
+</td>
+
+<td class="phonics">
+  a → /æ/
+</td>
+
+<td class="ipa">
+  /ˈlædə/
+</td>
+
+<td>
+  梯子
+</td>
+
+<td>
+  第一个音节重读，
+  a 读 /æ/
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+
+<span
+  class="speak-word"
+  onclick="speakWord('wall')"
+>
+  wall 🔊
+</span>
+
+</td>
+
+<td>
+  wall
+</td>
+
+<td class="phonics">
+
+  a → /ɔː/
+  <br>
+  ll → /l/
+
+</td>
+
+<td class="ipa">
+  /wɔːl/
+</td>
+
+<td>
+  墙
+</td>
+
+<td>
+  发音特殊，
+  需要单独记忆
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+
+<span
+  class="speak-word"
+  onclick="speakWord('spaceman')"
+>
+  spaceman 🔊
+</span>
+
+</td>
+
+<td>
+  space · man
+</td>
+
+<td class="phonics">
+  a_e → /eɪ/
+</td>
+
+<td class="ipa">
+  /ˈspeɪsmən/
+</td>
+
+<td>
+  宇航员
+</td>
+
+<td>
+  space 中最后 e 不发音，
+  a_e 使 a 读 /eɪ/
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+
+<span
+  class="speak-word"
+  onclick="speakWord('fireman')"
+>
+  fireman 🔊
+</span>
+
+</td>
+
+<td>
+  fire · man
+</td>
+
+<td class="phonics">
+  fire → /faɪə/
+</td>
+
+<td class="ipa">
+  /ˈfaɪəmən/
+</td>
+
+<td>
+  消防员
+</td>
+
+<td>
+  fire 属于特殊拼读，
+  整体记忆
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+
+<span
+  class="speak-word"
+  onclick="speakWord('horse')"
+>
+  horse 🔊
+</span>
+
+</td>
+
+<td>
+  horse
+</td>
+
+<td class="phonics">
+  or → /ɔː/
+</td>
+
+<td class="ipa">
+  /hɔːs/
+</td>
+
+<td>
+  马
+</td>
+
+<td>
+  or 在这里读 /ɔː/
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+
+<span
+  class="speak-word"
+  onclick="speakWord('sniffs')"
+>
+  sniffs 🔊
+</span>
+
+</td>
+
+<td>
+  sniffs
+</td>
+
+<td class="phonics">
+
+  i → /ɪ/
+  <br>
+  ff → /f/
+  <br>
+  s → /s/
+
+</td>
+
+<td class="ipa">
+  /snɪfs/
+</td>
+
+<td>
+  闻、嗅
+</td>
+
+<td>
+  sn + i + ff + s
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+
+<span
+  class="speak-word"
+  onclick="speakWord('bugs')"
+>
+  bugs 🔊
+</span>
+
+</td>
+
+<td>
+  bugs
+</td>
+
+<td class="phonics">
+
+  u → /ʌ/
+  <br>
+  g → /ɡ/
+  <br>
+  s → /z/
+
+</td>
+
+<td class="ipa">
+  /bʌɡz/
+</td>
+
+<td>
+  虫子
+</td>
+
+<td>
+  g 是浊辅音，
+  所以词尾 s 读 /z/
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+
+<span
+  class="speak-word"
+  onclick="speakWord('nose')"
+>
+  nose 🔊
+</span>
+
+</td>
+
+<td>
+  nose
+</td>
+
+<td class="phonics">
+  o_e → /əʊ/
+</td>
+
+<td class="ipa">
+  /nəʊz/
+</td>
+
+<td>
+  鼻子
+</td>
+
+<td>
+  e 不发音，
+  但影响前面的 o
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="word">
+
+<span
+  class="speak-word"
+  onclick="speakWord('lunch')"
+>
+  lunch 🔊
+</span>
+
+</td>
+
+<td>
+  lunch
+</td>
+
+<td class="phonics">
+
+  u → /ʌ/
+  <br>
+  ch → /tʃ/
+
+</td>
+
+<td class="ipa">
+  /lʌntʃ/
+</td>
+
+<td>
+  午餐
+</td>
+
+<td>
+  ch 是字母组合，
+  整体读 /tʃ/
+</td>
+
+</tr>
+
+
+</tbody>
+
+</table>
+
+
+
+<!-- ==================================================
+     五、课堂重点
+================================================== -->
+
+<div class="note">
+
+<div class="note-title">
+⭐ 明天课堂核心思路
+</div>
+
+① 字母组合：
+
+<strong>
+sh / ee / ea / ar / ir / er / ur / ng / nk / ch
+</strong>
+
+→ 先整体认读
+
+<br>
+
+② Silent e：
+
+<strong>
+a_e / i_e / o_e / u_e
+</strong>
+
+→ e 不发音，
+但会影响前面的元音
+
+<br>
+
+③ 重读闭音节：
+
+<strong>
+ladder → lad
+</strong>
+
+→ a 读 /æ/
+
+<br>
+
+④ 特殊单词：
+
+<strong>
+wall / horse / bicycle / fireman
+</strong>
+
+→ 不强行套规则，
+整体记忆
+
+<br>
+
+⑤ 发音功能：
+
+<strong>
+例子单词 + 核心词汇
+</strong>
+
+→ 点击英文单词即可听发音
+
+</div>
+
+
+</div>
+
+
+<!-- ==================================================
+     发音提示
+================================================== -->
+
+<div id="voiceStatus">
+  正在播放……
+</div>
+
+
+<script>
+
+/* ==========================================
+   英语单词发音
+========================================== */
+
+function speakWord(text) {
+
+  if (!("speechSynthesis" in window)) {
+
+    alert(
+      "你的浏览器不支持语音播放，请使用 Safari 或 Chrome。"
+    );
+
+    return;
+  }
+
+
+  // 停止之前的播放
+
+  window.speechSynthesis.cancel();
+
+
+  // 创建语音
+
+  const speech =
+    new SpeechSynthesisUtterance(text);
+
+
+  // 英式英语
+
+  speech.lang = "en-GB";
+
+
+  // 稍慢，方便学生听清楚
+
+  speech.rate = 0.72;
+
+
+  // 正常音调
+
+  speech.pitch = 1;
+
+
+  // 播放开始
+
+  speech.onstart = function() {
+
+    showStatus("🔊 正在播放：" + text);
+
+  };
+
+
+  // 播放结束
+
+  speech.onend = function() {
+
+    hideStatus();
+
+  };
+
+
+  // 播放失败
+
+  speech.onerror = function(event) {
+
+    console.log(
+      "Speech error:",
+      event
+    );
+
+    hideStatus();
+
+    alert(
+      "没有成功播放声音，请检查电脑音量。"
+    );
+
+  };
+
+
+  // 开始播放
+
+  window.speechSynthesis.speak(speech);
+
+}
+
+
+/* ==========================================
+   播放状态
+========================================== */
+
+function showStatus(text) {
+
+  const status =
+    document.getElementById("voiceStatus");
+
+  status.textContent = text;
+
+  status.classList.add("show");
+
+}
+
+
+function hideStatus() {
+
+  const status =
+    document.getElementById("voiceStatus");
+
+  status.classList.remove("show");
+
+}
+
+</script>
+
+
+</body>
+
+</html>
